@@ -9,6 +9,8 @@ https://leetcode-cn.com/problems/zui-xiao-de-kge-shu-lcof/
 
 # 1、sort (省略)
 
+sort的原理是基于快排，不过性能最低。
+
 # 2、堆 （小顶堆）
 
 堆有很多种实现方式，具体参考  [https://en.wikipedia.org/wiki/Heap_(data_structure)](https://en.wikipedia.org/wiki/Heap_(data_structure))，其中最简单实现的是二叉堆，而且代码阅读起来通俗易懂。
