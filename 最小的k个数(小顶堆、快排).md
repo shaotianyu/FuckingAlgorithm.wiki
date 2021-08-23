@@ -1,9 +1,15 @@
+https://leetcode-cn.com/problems/zui-xiao-de-kge-shu-lcof/
+
 > 输入整数数组 arr ，找出其中最小的 k 个数。例如，输入4、5、1、6、2、7、3、8这8个数字，则最小的4个数字是1、2、3、4。
 
 解决这个问题的方法有三种：
 * 暴力解法，sort
 * 堆
 * 快速排序
+
+# 1、sort (省略)
+
+# 2、堆 （小顶堆）
 
 堆有很多种实现方式，具体参考  [https://en.wikipedia.org/wiki/Heap_(data_structure)](https://en.wikipedia.org/wiki/Heap_(data_structure))，其中最简单实现的是二叉堆，而且代码阅读起来通俗易懂。
 
@@ -99,3 +105,86 @@ console.log(getLeastNumbers(arr, 8));
 时间复杂度：O(nlogk)，其中 n 是数组 arr 的长度。由于大根堆实时维护前 k 小值，所以插入删除都是 O(logk) 的时间复杂度，最坏情况下数组里 n 个数都会插入，所以一共需要 O(nlogk) 的时间复杂度。
 
 空间复杂度：O(k)，因为大根堆里最多 k 个数。
+
+# 3、 快速排序
+
+快排的划分函数每次执行完后都能将数组分成两个部分，小于等于分界值 pivot 的元素的都会被放到数组的左边，大于的都会被放到数组的右边，然后返回分界值的下标。
+
+与快速排序不同的是，快速排序会根据分界值的下标递归处理划分的两侧，而这里我们只处理划分的一边。
+
+* 如果p = k，说明第 k 个元素已经放入正确位置，返回前 k 个元素
+* 如果k < p，前 k 个元素在[left, p - 1]之间，缩小查找范围，继续查找
+* 如果p < k，前 k 个元素在[p + 1, right] 之间，缩小查找范围，继续查找
+
+```js
+/**
+ * @param {number[]} arr
+ * @param {number} k
+ * @return {number[]}
+ */
+var getLeastNumbers = function(arr, k) {
+ if (arr.length<=1 || k>=arr.length) return arr;
+ let left = 0, right = arr.length - 1;
+ let p = pivot(arr, left, right);
+ while (p !== k) {
+     if (p < k) {
+         left = p + 1;
+         p = poivet(arr, left, right);
+     } else if (p > k) {
+         right = p - 1;
+         p = poivet(arr, left, right);
+     }
+ }
+ return arr.slice(0, k);
+};
+
+function pivot(arr, low, high) {
+  const l = low;
+  const point = arr[low];
+  while (low < high) {
+    while (low < high && arr[high] > point) {
+      high--;
+    }
+
+    while (low < high && arr[low] <= point) {
+      low++;
+    }
+    swap(arr, low, high);
+  }
+  swap(arr, l, low);
+  return low;
+}
+
+function swap(arr, i, j) {
+  [arr[j], arr[i]] = [arr[i], arr[j]];
+}
+
+```
+快速排序的的平均时间复杂度是O(n * log n)，但最坏的复杂度是O(n ^ 2)，比如：[1, 2, 3, 4, 5] 这种有序数组。最好情况和最坏情况差很多。属于比较极端的情况。
+
+附上多数组实现快排，更通俗易懂:
+
+```js
+function quickSort(arr) {
+  if (arr.length <= 1) return arr;
+  const poivet = arr[0];
+  const poivetArr = [];
+  const lowArr = [];
+  const hightArr = [];
+  arr.forEach(item => {
+    if (item === poivet) {
+      poivetArr.push(item);
+    }
+    if (item > poivet) {
+      hightArr.push(item);
+    }
+    if (item < poivet) {
+      lowArr.push(item);
+    }
+  });
+
+  return [...quickSort(lowArr), ...poivetArr, ...quickSort(hightArr)]
+
+}
+
+```
