@@ -164,6 +164,57 @@ function swap(arr, i, j) {
 ```
 快速排序的的平均时间复杂度是O(n * log n)，但最坏的复杂度是O(n ^ 2)，比如：[1, 2, 3, 4, 5] 这种有序数组。最好情况和最坏情况差很多。属于比较极端的情况。
 
+完整的快排:
+写法1: 
+```js
+function quickSort(arr, low, high) {
+  if (high - low < 1) return;
+  const l = low, h = high;
+  const point = arr[low];
+  while (low < high) {
+    while (low < high && arr[high] > point) {
+      high--;
+    }
+
+    while (low < high && arr[low] <= point) {
+      low++;
+    }
+    swap(arr, low, high);
+  }
+  swap(arr, l, low);
+  quickSort(arr, l, low - 1);
+  quickSort(arr, low + 1, h);
+  return low;
+}
+
+```
+
+写法2: 
+```js
+   function quickSort(array, start, end) {
+      if (end - start < 1) {
+        return;
+      }
+      const target = array[start];
+      let l = start;
+      let r = end;
+      while (l < r) {
+        while (l < r && array[r] >= target) {
+          r--;
+        }
+        array[l] = array[r];
+        while (l < r && array[l] < target) {
+          l++;
+        }
+        array[r] = array[l];
+      }
+      array[l] = target;
+      quickSort(array, start, l - 1);
+      quickSort(array, l + 1, end);
+      return array;
+    }
+```
+写法3: 
 附上多数组实现快排，更通俗易懂:
 
 ```js
